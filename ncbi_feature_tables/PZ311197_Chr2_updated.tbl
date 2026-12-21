@@ -1,0 +1,210 @@
+>Feature PZ311197
+171	206	gene
+			gene	sdh3
+			note	truncated pseudogene; missing 3' sequence and stop codon
+			pseudo
+818	970	gene
+2185	2576
+65543	65700
+67322	67894
+69264	69451
+			gene	nad2
+			trans_splicing
+818	970	CDS
+2185	2576
+65543	65700
+67322	67894
+69264	69451
+			gene	nad2
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 117, 243, 255, 264, 375, 383, 413, 417, 513, 582, 701, 753, 855, 858, 863, 871, 912, 948, 978, 1145, 1230, 1233, 1278, 1283, 1289, 1323, 1350, 1419
+			codon_start	1
+			product	NADH dehydrogenase subunit 2
+			trans_splicing
+18150	18035	rRNA
+			gene	rrn5
+			product	5S ribosomal RNA
+20668	18733	rRNA
+			gene	rrn18
+			product	18S ribosomal RNA
+29265	29185	gene
+			gene	trnL-CAA
+29265	29185	tRNA
+			gene	trnL-CAA
+			product	tRNA-Leu
+			note	plastid-derived
+31925	31151	gene
+30464	30007
+			gene	ndhB
+31925	31151	CDS
+30464	30007
+			gene	ndhB
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 194, 680, 689, 806, 815, 984; plastid-derived
+			codon_start	1
+			product	NADH-plastoquinone oxidoreductase subunit 2
+32713	32249	gene
+			gene	rps7
+32713	32249	CDS
+			gene	rps7
+			exception	RNA editing
+			note	RNA editing: C to U at relative position 41; plastid-derived
+			codon_start	1
+			product	ribosomal protein S7
+33033	32773	gene
+			gene	rps12
+			pseudo
+34528	34599	gene
+			gene	trnV-GAC
+34528	34599	tRNA
+			gene	trnV-GAC
+			product	tRNA-Val
+			note	plastid-derived
+34827	35704	rRNA
+			gene	rrn16S
+			product	16S ribosomal RNA
+			note	plastid-derived MTPT fragment
+38346	38264	gene
+			gene	trnY-GUA
+38346	38264	tRNA
+			gene	trnY-GUA
+			product	tRNA-Tyr
+			note	mitochondrion-native
+41632	42518	gene
+43868	43985
+			gene	rpl2
+41632	42518	CDS
+43868	43985
+			gene	rpl2
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 215, 514
+			codon_start	1
+			product	ribosomal protein L2
+44187	44260	gene
+45765	47259
+			gene	rps3
+44187	44260	CDS
+45765	47259
+			gene	rps3
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 64, 69, 92, 425, 626, 803, 1277, 1468, 1501, 1532
+			codon_start	1
+			product	ribosomal protein S3
+47186	47701	gene
+			gene	rpl16
+47186	47701	CDS
+			gene	rpl16
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 6, 37, 185, 313, 402, 416, 482, 488
+			codon_start	1
+			product	ribosomal protein L16
+53889	53803	gene
+			gene	trnS-GGA
+53889	53803	tRNA
+			gene	trnS-GGA
+			product	tRNA-Ser
+			note	plastid-derived
+55098	55858	gene
+57095	57142
+			gene	cox2
+55098	55858	CDS
+57094	57142
+			gene	cox2
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 271, 296, 397, 461, 494, 575, 599, 650, 716, 769
+			codon_start	1
+			product	cytochrome c oxidase subunit 2
+63141	65102	gene
+			gene	matR
+63141	65102	CDS
+			gene	matR
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 193, 235, 236, 326, 413, 1058, 1673, 1694, 1714, 1728, 1750, 1820, 1838
+			codon_start	1
+			product	maturase R
+69868	70162	gene
+119468	119550
+120945	121136
+62409	62467
+56485	56743
+			gene	nad1
+			trans_splicing
+69868	70162	CDS
+119468	119550
+120945	121136
+62409	62467
+56485	56743
+			gene	nad1
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 125, 218, 278, 286, 346, 400, 402, 403, 410, 446, 481, 483, 490, 545
+			codon_start	1
+			product	NADH dehydrogenase subunit 1
+			trans_splicing
+78686	80215	gene
+			gene	atp1
+78686	80215	CDS
+			gene	atp1
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 1039, 1064, 1216, 1292, 1415
+			codon_start	1
+			product	ATPase subunit 1
+84644	84571	gene
+			gene	trnfM-CAU
+84644	84571	tRNA
+			gene	trnfM-CAU
+			product	tRNA-Met
+			note	mitochondrion-native
+90150	89425	gene
+88463	87606
+			gene	cox1
+90150	89425	CDS
+88463	87606
+			gene	cox1
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 15, 242, 254, 443, 452, 515, 551, 590, 668, 715, 761, 1079, 1186, 1402, 1405, 1433, 1499
+			codon_start	1
+			product	cytochrome c oxidase subunit 1
+100730	100657	gene
+			gene	trnD-GUC
+100730	100657	tRNA
+			gene	trnD-GUC
+			product	tRNA-Asp
+			note	plastid-derived
+103798	104258	gene
+105682	106196
+110435	110857
+113324	113412
+			gene	nad4
+103798	104258	CDS
+105682	106196
+110435	110857
+113324	113412
+			gene	nad4
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 29, 44, 74, 77, 107, 158, 164, 166, 197, 362, 368, 376, 403, 416, 436, 437, 449, 608, 659, 767, 896, 977, 1006, 1010, 1101, 1129, 1148, 1172, 1205, 1206, 1211, 1355, 1373, 1417, 1433
+			codon_start	1
+			product	NADH dehydrogenase subunit 4
+118275	118366	gene
+			gene	sdh3
+			note	truncated pseudogene; missing 3' sequence and stop codon
+			pseudo
+140382	139765	gene
+			gene	nad6
+140382	139765	CDS
+			gene	nad6
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 26, 53, 88, 89, 103, 146, 161, 169, 191, 446, 463
+			codon_start	1
+			product	NADH dehydrogenase subunit 6
+167352	160866	gene
+			gene	nad7
+167352	167210	CDS
+166304	166236
+164684	164218
+163167	162924
+161127	160866
+			gene	nad7
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 38, 45, 77, 209, 244, 251, 316, 335, 344, 383, 533, 578, 679, 698, 724, 734, 739, 769, 789, 926, 963, 1050, 1057, 1079, 1088, 1103, 1124, 1137
+			codon_start	1
+			product	NADH dehydrogenase subunit 7

@@ -1,0 +1,16 @@
+.pixi/
+__pycache__/
+*.pyc
+*.pyo
+*.bam
+*.bam.bai
+*.sam
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.tiff
+*.tif
+.DS_Store
+.env
+*.log

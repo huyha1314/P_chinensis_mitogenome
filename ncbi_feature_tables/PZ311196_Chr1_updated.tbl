@@ -1,0 +1,304 @@
+>Feature PZ311196
+8942	8346	gene
+			gene	atp4
+8942	8346	CDS
+			gene	atp4
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 56, 89, 215, 227, 248, 250, 251, 395, 407, 416
+			codon_start	1
+			product	ATPase subunit 4
+9399	9127	gene
+			gene	nad4L
+9399	9127	CDS
+			gene	nad4L
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 25, 56, 65, 70, 80, 101, 128, 149, 158, 167
+			codon_start	1
+			product	NADH dehydrogenase subunit 4L
+9994	9602	gene
+			gene	sdh3
+9994	9602	CDS
+			gene	sdh3
+			exception	RNA editing
+			note	RNA editing: C to U at relative position 148
+			codon_start	1
+			product	succinate dehydrogenase subunit 3
+15130	15201	gene
+			gene	trnY-GUA
+15130	15201	tRNA
+			gene	trnY-GUA
+			product	tRNA-Tyr
+			note	native mitochondrial
+19447	20283	gene
+			gene	mttB
+19447	20283	CDS
+			gene	mttB
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 64, 73, 74, 107, 112, 148, 160, 176, 179, 226, 376, 392, 394, 421, 422, 424, 427, 455, 520, 545, 553, 589, 596, 602, 664, 708, 715, 720, 761
+			codon_start	1
+			product	transport membrane protein
+25127	24507	gene
+			gene	ccmB
+25127	24507	CDS
+			gene	ccmB
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 28, 43, 71, 80, 87, 128, 148, 149, 154, 160, 164, 172, 179, 181, 193, 194, 286, 313, 338, 367, 379, 380, 424, 428, 467, 475, 485, 512, 514, 548, 554, 566, 569, 572, 596
+			codon_start	1
+			product	cytochrome c biogenesis B
+27607	27679	gene
+			gene	trnK-UUU
+27607	27679	tRNA
+			gene	trnK-UUU
+			product	tRNA-Lys
+			note	mitochondrion-native
+28502	28588	gene
+			gene	trnS-UGA
+28502	28588	tRNA
+			gene	trnS-UGA
+			product	tRNA-Ser
+			note	mitochondrion-native
+37098	37327	gene
+38180	39395
+148585	148606
+202216	202610
+203548	203697
+			gene	nad5
+			trans_splicing
+37098	37327	CDS
+38180	39395
+148585	148606
+202216	202610
+203548	203697
+			gene	nad5
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 155, 242, 272, 315, 358, 374, 398, 494, 506, 539, 548, 553, 598, 608, 629, 676, 713, 725, 835, 863, 875, 1490, 1550, 1568, 1589, 1610, 1895, 1916, 1958
+			codon_start	1
+			product	NADH dehydrogenase subunit 5
+			trans_splicing
+57321	59620	gene
+			gene	ccmFC
+57321	58090	CDS
+59035	59620
+			gene	ccmFC
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 50, 52, 146, 155, 303, 305, 310, 321, 391, 406, 881, 1169, 1243, 1277, 1324
+			codon_start	1
+			product	cytochrome c biogenesis FC
+62974	62597	gene
+			gene	rps12
+62974	62597	CDS
+			gene	rps12
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 100, 104, 196, 221, 269, 284
+			codon_start	1
+			product	ribosomal protein S12
+63379	63023	gene
+			gene	nad3
+63379	63023	CDS
+			gene	nad3
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 5, 44, 80, 146, 208, 209, 215, 247, 251, 266, 344, 349
+			codon_start	1
+			product	NADH dehydrogenase subunit 3
+65283	64795	gene
+			gene	rpl10
+65283	64795	CDS
+			gene	rpl10
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 101, 134, 155, 239, 314
+			codon_start	1
+			product	ribosomal protein L10
+85309	85383	gene
+			gene	trnG-GCC
+85309	85383	tRNA
+			gene	trnG-GCC
+			product	tRNA-Gly
+			note	mitochondrion-native
+87988	88059	gene
+			gene	trnQ-UUG
+87988	88059	tRNA
+			gene	trnQ-UUG
+			product	tRNA-Gln
+			note	mitochondrion-native
+91421	89664	gene
+			gene	ccmFN
+91421	89664	CDS
+			gene	ccmFN
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 5, 56, 116, 155, 169, 266, 274, 281, 301, 390, 725, 734, 772, 794, 821, 1322, 1339, 1354, 1372, 1405, 1423, 1466, 1490, 1537
+			codon_start	1
+			product	cytochrome c biogenesis FN
+96820	97044	gene
+			gene	atp9
+96820	97044	CDS
+			gene	atp9
+			codon_start	1
+			product	ATPase subunit 9
+99711	99767	gene
+			gene	sdh4
+			pseudogene	unknown
+100074	100706	gene
+			gene	rps1
+100074	100706	CDS
+			gene	rps1
+			exception	RNA editing
+			note	RNA editing: C to U at relative position 161
+			codon_start	1
+			product	ribosomal protein S1
+101798	102343	gene
+			gene	rpl5
+101798	102343	CDS
+			gene	rpl5
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 35, 47, 59, 64, 92, 166, 169, 317, 329, 512, 515
+			codon_start	1
+			product	ribosomal protein L5
+102361	102648	gene
+			gene	rps14
+102361	102648	CDS
+			gene	rps14
+			codon_start	1
+			product	ribosomal protein S14
+104013	105191	gene
+			gene	cob
+104013	105191	CDS
+			gene	cob
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 118, 286, 325, 358, 568, 853, 908, 1084
+			codon_start	1
+			product	apocytochrome b
+110822	110070	gene
+			gene	ccmC
+110822	110070	CDS
+			gene	ccmC
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 76, 115, 133, 161, 179, 184, 331, 395, 399, 400, 421, 436, 446, 458, 463, 467, 473, 497, 521, 548, 568, 575, 608, 614, 619, 624, 650, 656, 673
+			codon_start	1
+			product	cytochrome c biogenesis C
+125400	125327	gene
+			gene	trnI-CAU
+125400	125327	tRNA
+			gene	trnI-CAU
+			product	tRNA-Met
+			note	mitochondrion-native
+135438	134950	gene
+			gene	sdh4
+135438	134950	CDS
+			gene	sdh4
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 29, 39, 155, 259, 353
+			codon_start	1
+			product	succinate dehydrogenase subunit 4
+136163	135366	gene
+			gene	cox3
+136163	135366	CDS
+			gene	cox3
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 245, 257, 289, 311, 314, 413, 754, 764
+			codon_start	1
+			product	cytochrome c oxidase subunit 3
+136913	136437	gene
+			gene	atp8
+136913	136437	CDS
+			gene	atp8
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 76, 449
+			codon_start	1
+			product	ATPase subunit 8
+138188	137124	gene
+			gene	rps4
+138188	137124	CDS
+			gene	rps4
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 38, 49, 133, 164, 184, 193, 257, 266, 278, 290, 307, 335, 482, 932, 943, 968, 1019, 1028, 1033
+			codon_start	1
+			product	ribosomal protein S4
+149262	149189	gene
+			gene	trnfM-CAU
+149262	149189	tRNA
+			gene	trnfM-CAU
+			product	tRNA-Met
+			note	mitochondrion-native
+153521	154420	gene
+			gene	atp6
+153521	154420	CDS
+			gene	atp6
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 32, 149, 162, 168, 231, 249, 257, 264, 265, 455, 458, 480, 543, 630, 651, 659, 666, 702
+			codon_start	1
+			product	ATPase subunit 6
+156171	156243	gene
+			gene	trnM-CAU
+156171	156243	tRNA
+			gene	trnM-CAU
+			product	tRNA-Met
+			note	plastid-derived
+176315	176241	gene
+			gene	trnW-CCA
+176315	176241	tRNA
+			gene	trnW-CCA
+			product	tRNA-Trp
+			note	mitochondrion-native
+176472	176398	gene
+			gene	trnP-UGG
+176472	176398	tRNA
+			gene	trnP-UGG
+			product	tRNA-Pro
+			note	mitochondrion-native
+176757	176684	gene
+			gene	trnF-GAA
+176757	176684	tRNA
+			gene	trnF-GAA
+			product	tRNA-Phe
+			note	mitochondrion-native
+177198	177111	gene
+			gene	trnS-GCU
+177198	177111	tRNA
+			gene	trnS-GCU
+			product	tRNA-Ser
+			note	mitochondrion-native
+192751	189398	rRNA
+			gene	rrn26
+			product	26S ribosomal RNA
+196341	196913	gene
+			gene	nad9
+196341	196913	CDS
+			gene	nad9
+			exception	RNA editing
+			note	RNA editing: C to U at relative positions 92, 167, 190, 298, 328, 368, 398, 439
+			codon_start	1
+			product	NADH dehydrogenase subunit 9
+197680	197753	gene
+			gene	trnP-UGG
+197680	197753	tRNA
+			gene	trnP-UGG
+			product	tRNA-Pro
+			note	plastid-derived
+197912	197985	gene
+			gene	trnW-CCA
+197912	197985	tRNA
+			gene	trnW-CCA
+			product	tRNA-Trp
+			note	plastid-derived
+225850	225779	gene
+			gene	trnE-UUC
+225850	225779	tRNA
+			gene	trnE-UUC
+			product	tRNA-Glu
+			note	mitochondrion-native
+228311	228384	gene
+			gene	trnH-GUG
+228311	228384	tRNA
+			gene	trnH-GUG
+			product	tRNA-His
+			note	plastid-derived
+236466	236394	gene
+			gene	trnC-GCA
+236466	236394	tRNA
+			gene	trnC-GCA
+			product	tRNA-Cys
+			note	bacteria-derived
+236466	236394	tRNA
+			gene	trnC-GCA
+			product	tRNA-Cys
+			note	bacteria-derived
