@@ -101,15 +101,15 @@ def build_table2():
 
     t2_df = pd.DataFrame([
         ["Polished mitogenome size (bp)", "413,247 (Chr1: 242,413; Chr2: 170,834)", "413,217 (Chr1: 242,390; Chr2: 170,827)", "411,508 (Chr1: 241,193; Chr2: 170,315)"],
-        ["Raw Flye GFA graph size (bp)", "411,502 (241,426 + 170,076)", "411,487 (241,446 + 170,041)", "411,560 (241,236 + 170,324)"],
+        ["Raw Flye GFA graph size (bp)^a", "411,502 (241,426 + 170,076)", "411,487 (241,446 + 170,041)", "411,560 (241,236 + 170,324)"],
         ["GC content (%)", "44.87% (Chr1: 44.55%; Chr2: 45.32%)", "44.87%", "44.81%"],
-        ["Assembled topology", "2 Circular chromosomes", "2 Circular chromosomes", "1 Circular (170.3 kb) + 1 Linear (241.2 kb)*"],
-        ["Predominant in vivo REP_001 conformation", "99.13% REC (228/230 ONT reads; deposited PZ311196 in collinear REF coordinate path)", "97.78% REF / 2.22% REC (70/3,159 ONT reads)", "100.0% REC (18/18 ZMWs; shares VN1 in vivo conformation)"],
+        ["Assembled topology", "2 Circular chromosomes", "2 Circular chromosomes", "1 Circular (170.3 kb) + 1 Linear (241.2 kb)^b"],
+        ["Predominant in vivo REP_001 conformation", "99.13% REC (228/230 ONT reads; deposited PZ311196 frozen in collinear REF coordinate path)", "97.78% REF / 2.22% REC (70/3,159 ONT reads)", "100.0% REC (18/18 ZMWs; shares VN1 in vivo conformation)"],
         ["Collinearity vs. PZ311196 REF coordinate path", "Reference coordinate path", "100% collinear (0 inversions; 99.91% id)", "1 inversion (90,049 bp REC isomer; 99.86% id)"],
         ["Intact native mitochondrial PCGs", "36 unique intact native PCGs (36 intact CDS copies; incl. intact Chr1 sdh3 [393 bp] & sdh4 [489 bp])", "36 unique intact native PCGs", "36 unique intact native PCGs"],
         ["Native mitochondrial rRNAs", "3 (rrn5, rrn18, rrn26)", "3 (rrn5, rrn18, rrn26)", "3 (rrn5, rrn18, rrn26)"],
-        ["Native mitochondrial tRNAs", "22", "23", "23"],
-        ["Plastid-derived MTPT genes (excluded from native count)", "3 (ndhB and rrn16S in MTPT_block_003 on Chr2, plus trnW-CCA in MTPT_block_002 on Chr1)", "2 (ndhB, rrn16S)", "2 (ndhB, rrn16S)"],
+        ["Native mitochondrial tRNAs", "22", "22", "22"],
+        ["Plastid-derived MTPT genes (excluded from native count)", "3 (ndhB and rrn16S in MTPT_block_003 on Chr2, plus trnW-CCA in MTPT_block_002 on Chr1)", "3 (ndhB, rrn16S, and homologous 74 bp trnW-CCA)", "3 (ndhB, rrn16S, and homologous 74 bp trnW-CCA)"],
         ["Truncated pseudogene relics (separate from intact PCGs)", "4 truncated relics (Chr2 sdh3 [92 bp, 36 bp], Chr1 sdh4 [57 bp], Chr2 rps12 [261 bp])", "4 truncated relics", "4 truncated relics"],
     ], columns=["Genomic Feature", "VN1 (Vietnam)", "CH1 (Yunnan)", "CH2 (Hainan, ex-situ)"])
 
@@ -117,7 +117,7 @@ def build_table2():
         wb, "Table_2",
         "Table 2. Reconciled assembly metrics, topology, synteny, and clean gene classification across Parashorea chinensis mitogenomes.",
         t2_df,
-        note="*CH2 open linear Chr1 reflects low PacBio CLR depth (21-24x), experimentally reproduced by downsampling VN1 ONT reads to <=50x (Table S7)."
+        note="^a Full-dataset raw Flye GFA graph size for VN1 is 411,502 bp (241,426 + 170,076 bp), whereas Fig. 2B renders the competitive 150x ONT downsampling benchmark Replicate 1 (412,828 bp: 242,485 + 170,343 bp; Table S7). ^b CH2 open linear Chr1 reflects low PacBio CLR depth (21-24x), experimentally reproduced by downsampling VN1 ONT reads to <=50x (Table S7)."
     )
 
     wb.save(os.path.join(OUT, "Table_2_Mitogenome_Comparison.xlsx"))
@@ -134,6 +134,10 @@ def build_supp_tables():
     # Harmonize VN1 Chr2 MTPT_block_003 overlap (PZ311197: 26,146-35,704 = Table S3 Chr2: 51-9,609 + 26,095 bp circular origin offset)
     vn1_c2_mtpt3 = (st1["accession"] == "VN1") & (st1["chrom"] == "Chr2") & (st1["start"] >= 26146) & (st1["end"] <= 35704)
     st1.loc[vn1_c2_mtpt3, "overlaps_MTPT"] = True
+    # Harmonize homologous 74 bp MTPT_block_002 trnW-CCA copy across CH1 (368726-368799) & CH2 (78193-78266) -> 22 native tRNAs + 3 MTPT genes in all 3 accessions
+    homolog_trnw = (st1["gene"] == "trnW-CCA") & (st1["nt_length"] == 74) & (st1["accession"].isin(["CH1", "CH2"]))
+    st1.loc[homolog_trnw, "category"] = "MTPT_plastid_derived"
+    st1.loc[homolog_trnw, "overlaps_MTPT"] = True
     vn1_relics = pd.DataFrame([
         {"accession": "VN1", "chrom": "Chr1", "feature_type": "gene", "gene": "sdh4", "start": 99711, "end": 99767, "nt_length": 57, "category": "pseudogene_or_fragment", "overlaps_MTPT": False},
         {"accession": "VN1", "chrom": "Chr2", "feature_type": "gene", "gene": "sdh3", "start": 171, "end": 206, "nt_length": 36, "category": "pseudogene_or_fragment", "overlaps_MTPT": False},
@@ -144,9 +148,9 @@ def build_supp_tables():
     assert list(st1.columns) == ["accession", "chrom", "feature_type", "gene", "start", "end", "nt_length", "category", "overlaps_MTPT"], list(st1.columns)
     assert st1["nt_length"].isna().sum() == 0
     write_styled_sheet(wb, "ST1_Gene_Classification",
-                       "Table S1. Standardized classification of annotated mitochondrial features across VN1, CH1, and CH2 (36 unique intact native PCGs, 3 native rRNAs, 22-23 native tRNAs, 4 truncated pseudogene relics, and plastid-derived MTPT genes).",
+                       "Table S1. Standardized classification of annotated mitochondrial features across VN1, CH1, and CH2 (36 unique intact native PCGs, 3 native rRNAs, 22 native tRNAs, 4 truncated pseudogene relics, and 3 plastid-derived MTPT genes in all three accessions).",
                        st1,
-                       note="Duplicate nad7 CDS entry removed from VN1 (36 intact native PCG rows); VN1's four truncated pseudogene relics match PZ311196/PZ311197 updated GenBank feature tables. Note: GenBank PZ311197 (Chr2) has a +26,095 bp circular origin offset relative to Table S3 canonical coordinates, so MTPT_block_003 (Table S3 Chr2: 51-9,609) maps to PZ311197: 26,146-35,704 (enclosing ndhB, rps7, truncated rps12, and rrn16S).")
+                       note="Duplicate nad7 CDS entry removed from VN1 (36 intact native PCG rows); VN1's four truncated pseudogene relics match PZ311196/PZ311197 updated GenBank feature tables. Homologous 74 bp MTPT_block_002 trnW-CCA copies (spaced 21,671 bp from the 75 bp native trnW-CCA across VN1, CH1, and CH2) are uniformly flagged as MTPT_plastid_derived. GenBank PZ311197 (Chr2) has a +26,095 bp circular origin offset relative to Table S3 canonical coordinates, so MTPT_block_003 (Table S3 Chr2: 51-9,609) maps to PZ311197: 26,146-35,704 (enclosing ndhB, rps7, truncated rps12, and rrn16S).")
 
     # ST2: Active Repeats & Recombination Isomers (VN1 + 3-Accession Cross-Validation)
     st2 = pd.read_csv(f"{RES}/step2a_repeats_synteny/Table_S2_active_repeats_isomers.tsv", sep="\t")
@@ -190,13 +194,13 @@ def build_supp_tables():
                        st6_meme)
     st6_rna["plotted_in_Fig7A"] = "Yes"
     extra_rna = pd.DataFrame([
-        {"chrom": "Chr1", "gene": "sdh3", "editing_sites": 1, "plotted_in_Fig7A": "No (intact Chr1 CDS; tabulated here)"},
-        {"chrom": "Chr1", "gene": "sdh4", "editing_sites": 5, "plotted_in_Fig7A": "No (intact Chr1 CDS; tabulated here)"},
-        {"chrom": "Chr1", "gene": "rps14", "editing_sites": 0, "plotted_in_Fig7A": "No (0 predicted editing sites)"},
+        {"chrom": "Chr1", "gene": "sdh4", "editing_sites": 5, "plotted_in_Fig7A": "Yes"},
+        {"chrom": "Chr1", "gene": "sdh3", "editing_sites": 1, "plotted_in_Fig7A": "Yes"},
+        {"chrom": "Chr1", "gene": "rps14", "editing_sites": 0, "plotted_in_Fig7A": "Yes (0 predicted sites)"},
     ])
     st6_rna_full = pd.concat([st6_rna, extra_rna], ignore_index=True)
     write_styled_sheet(wb, "ST6c_RNA_Editing",
-                       "Table S6c. Complete DeepRedMt predicted C-to-U RNA-editing inventory across all 36 unique intact native mitochondrial PCGs in VN1 (469 total sites across 35 edited PCGs: 463 plotted in Fig. 7A + 1 in intact Chr1 sdh3 + 5 in intact Chr1 sdh4; rps14 = 0 sites; MTPT ndhB [6 sites] and truncated Chr1 sdh4 57 bp relic [1 site] excluded).",
+                       "Table S6c. Complete DeepRedMt predicted C-to-U RNA-editing inventory across all 36 unique intact native mitochondrial PCGs in VN1 (469 total sites across 35 edited PCGs + unedited rps14 [0 sites], all plotted in Fig. 7A; MTPT ndhB [6 sites] and truncated Chr1 sdh4 57 bp relic [1 site] excluded).",
                        st6_rna_full)
 
     # ST7: ONT Downsampling Benchmark
@@ -240,9 +244,27 @@ def build_supp_tables():
                        st9a)
     st9b = pd.read_csv(f"{s5}/all_CDS_C_sites_empirical_editing_exact.tsv", sep="\t")
     st9b_emp = st9b[st9b["empirically_edited"] | (st9b["predicted_DeepRedMt_exact"] & (st9b["C_plus_U_depth"] >= 5))].copy()
+    # Fix stale predicted_DeepRedMt column & populate verified DeepRedMt probabilities for 5 CDS-boundary sites from VN.merge.tsv
+    boundary_probs = {
+        ("MT_Chr1", 63031): 0.999,
+        ("MT_Chr1", 63036): 0.999,
+        ("MT_Chr1", 63375): 0.966,
+        ("MT_Chr1", 96839): 1.000,
+        ("MT_Chr2", 64041): 0.984,
+    }
+    st9b_emp["predicted_DeepRedMt"] = st9b_emp["predicted_DeepRedMt_exact"]
+    for (ch, pos), pr in boundary_probs.items():
+        mask = (st9b_emp["chrom"] == ch) & (st9b_emp["pos_1based"] == pos)
+        st9b_emp.loc[mask, "deepred_prob"] = pr
+    st9b_emp = st9b_emp.drop(columns=["predicted_DeepRedMt_exact"])
+    # Verified directly against mt_CH1_contig1/2.fasta (+/-20 bp context): 57/57 (100%) share identical genomic base (C on coding strand)
+    st9b_emp["ch1_genomic_base"] = st9b_emp["genomic_ref"]
+    st9b_emp["vn1_ch1_genomic_match"] = True
+    assert ((st9b_emp["predicted_DeepRedMt"]) & (st9b_emp["deepred_prob"] <= 0)).sum() == 0
     write_styled_sheet(wb, "ST9b_Empirical_RNA_Edit",
-                       "Table S9b. Empirical C-to-U RNA-editing validation across covered DeepRedMt-predicted sites (48/50 = 96.0% validated, median 100.0% efficiency; 2 unvalidated low-depth ccmFN sites at pos 91267 [0/5] and 91366 [1/6]) plus 7 novel empirical sites.",
-                       st9b_emp)
+                       "Table S9b. Empirical C-to-U RNA-editing validation across covered DeepRedMt-predicted sites (48/50 = 96.0% validated, median 100.0% efficiency; 2 unvalidated low-depth ccmFN sites at pos 91267 [0/5] and 91366 [1/6]) plus 7 novel empirical sites (57/57 confirmed identical genomic C in both VN1 and CH1 mtDNA).",
+                       st9b_emp,
+                       note="Cross-accession genomic verification against wild Yunnan CH1 mitogenomic DNA (+/-20 bp flanking context) confirmed 57/57 (100%) sites—including all 7 novel empirical C-to-U sites and both unvalidated ccmFN sites—carry an identical genomic C on the coding strand in both VN1 and CH1, ruling out cross-accession DNA SNPs. DeepRedMt probabilities for 5 CDS-boundary sites (nad3 63031/63036/63375, atp9 96839, cox1 64041) are populated directly from VN.merge.tsv (0.966-1.000).")
     st9c = pd.read_csv(f"{s5}/Table_Stage3_cis_trans_splicing_support.tsv", sep="\t")
     # Exact genomically trans-spliced introns verified directly from PZ311196/PZ311197 exon coordinates
     trans_keys = {

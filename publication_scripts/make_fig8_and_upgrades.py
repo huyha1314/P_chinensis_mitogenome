@@ -209,25 +209,31 @@ def build_fig7_final():
     fig = plt.figure(figsize=(8.2, 7.4))
     gs = gridspec.GridSpec(2, 1, height_ratios=[1.0, 1.15], hspace=0.50)
 
-    # Panel A
+    # Panel A: All 36 intact native mitochondrial PCGs (35 edited + unedited rps14 [0] = 469 total sites!)
     ax_a = fig.add_subplot(gs[0])
-    rna_sorted = rna_df.sort_values(["chrom", "editing_sites"], ascending=[True, False]).reset_index(drop=True)
+    extra_pcgs = pd.DataFrame([
+        {"chrom": "Chr1", "gene": "sdh4", "editing_sites": 5},
+        {"chrom": "Chr1", "gene": "sdh3", "editing_sites": 1},
+        {"chrom": "Chr1", "gene": "rps14", "editing_sites": 0},
+    ])
+    rna_full = pd.concat([rna_df[["chrom", "gene", "editing_sites"]], extra_pcgs], ignore_index=True)
+    rna_sorted = rna_full.sort_values(["chrom", "editing_sites", "gene"], ascending=[True, False, True]).reset_index(drop=True)
     x = np.arange(len(rna_sorted))
     cols = ["#0072B2" if c == "Chr1" else "#E69F00" for c in rna_sorted["chrom"]]
     ax_a.bar(x, rna_sorted["editing_sites"], color=cols, edgecolor="#222222", linewidth=0.5)
     for i, val in enumerate(rna_sorted["editing_sites"]):
-        ax_a.text(i, val + 0.6, str(val), ha="center", va="bottom", fontsize=6.4)
+        ax_a.text(i, val + 0.6, str(val), ha="center", va="bottom", fontsize=6.1)
     c1_n = int((rna_sorted["chrom"] == "Chr1").sum())
     ax_a.axvline(c1_n - 0.5, color="#555555", linestyle="--", lw=0.9)
     c1_sum = int(rna_sorted[rna_sorted["chrom"] == "Chr1"]["editing_sites"].sum())
     c2_sum = int(rna_sorted[rna_sorted["chrom"] == "Chr2"]["editing_sites"].sum())
-    ax_a.text(c1_n / 2 - 0.5, 39.0, f"Chr1 ({c1_n} PCGs, {c1_sum} sites)", ha="center", fontweight="bold", color="#0072B2", fontsize=8.0)
-    ax_a.text(c1_n + (len(rna_sorted) - c1_n) / 2 - 0.5, 39.0, f"Chr2 ({len(rna_sorted)-c1_n} PCGs, {c2_sum} sites)", ha="center", fontweight="bold", color="#B87600", fontsize=8.0)
+    ax_a.text(c1_n / 2 - 0.5, 39.2, f"Chr1 ({c1_n} PCGs, {c1_sum} sites)", ha="center", fontweight="bold", color="#0072B2", fontsize=8.0)
+    ax_a.text(c1_n + (len(rna_sorted) - c1_n) / 2 - 0.5, 39.2, f"Chr2 ({len(rna_sorted)-c1_n} PCGs, {c2_sum} sites)", ha="center", fontweight="bold", color="#B87600", fontsize=8.0)
     ax_a.set_xticks(x)
-    ax_a.set_xticklabels(rna_sorted["gene"], rotation=55, ha="right", fontsize=7.3, style="italic")
+    ax_a.set_xticklabels(rna_sorted["gene"], rotation=58, ha="right", fontsize=7.0, style="italic")
     ax_a.set_ylim(0, 43)
     ax_a.set_ylabel("Predicted C-to-U Editing Sites")
-    ax_a.set_title(f"Predicted C-to-U RNA Editing Across 33 Native Mt PCGs in VN1 (463 of 469 total sites)", pad=14)
+    ax_a.set_title(f"Predicted C-to-U RNA Editing Across All 36 Intact Native Mt PCGs in VN1 (Total = {c1_sum + c2_sum} sites)", pad=14)
     ax_a.spines["top"].set_visible(False)
     ax_a.spines["right"].set_visible(False)
     panel_label(ax_a, "A", x=-0.09, y=1.14)
