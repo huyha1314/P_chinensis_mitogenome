@@ -73,7 +73,7 @@ def draw_tree_center(ax):
 
     ax.text(5.0, 10.60, r"$\it{Parashorea\ chinensis}$", fontsize=9.6, fontweight="bold",
             color=SLATE, ha="center", va="center")
-    ax.text(5.0, 9.75, "VN1 · CH1 · CH2 (+13 relatives)", fontsize=7.0, color=MUTED, ha="center", va="center")
+    ax.text(5.0, 9.75, "Vietnam · Yunnan · Hainan (+13 relatives)", fontsize=6.5, color=MUTED, ha="center", va="center")
 
     # Central 3-Compartment Filter Box (tall enough to anchor all 3 story tracks cleanly!)
     gate = FancyBboxPatch(
@@ -100,12 +100,12 @@ def draw_tree_center(ax):
     ax.plot([1.2, 8.8], [4.25, 4.25], color="#BFDBFE", lw=1.0, zorder=2)
 
     rules = [
-        (3.55, "1. Depth audit + ONT downsampling"),
-        (2.40, "2. 2D ONT flanking-bridge filter"),
-        (1.25, "3. Competitive 3-comp mapping"),
+        (3.55, "1. Depth audit + read downsampling"),
+        (2.40, "2. Flanking long-read bridge filter"),
+        (1.25, "3. Competitive 3-genome mapping"),
     ]
     for ry, txt in rules:
-        ax.text(5.0, ry, txt, fontsize=6.9, fontweight="bold", color=SLATE, ha="center", va="center", zorder=3)
+        ax.text(5.0, ry, txt, fontsize=6.8, fontweight="bold", color=SLATE, ha="center", va="center", zorder=3)
 
 
 def build_story_graphical_abstract():
@@ -127,7 +127,7 @@ def build_story_graphical_abstract():
     # =========================================================================
     # 3-ACT COLUMN HEADERS (Tells the entire story in 3 seconds!)
     # =========================================================================
-    bg.text(0.185, 0.945, "THE TRAP: Naive Single-Compartment Analysis", fontsize=10.4,
+    bg.text(0.185, 0.945, "THE TRAP: Naive Single-Genome Analysis", fontsize=10.4,
             fontweight="bold", color=VERM, ha="center", va="center")
     bg.text(0.500, 0.945, "OUR SOLUTION", fontsize=10.4,
             fontweight="bold", color=BLUE, ha="center", va="center")
@@ -149,11 +149,11 @@ def build_story_graphical_abstract():
     left_x, left_w = 0.022, 0.326
     left_rows = [
         ("1. False 'Linear' Chromosome",
-         "CH2 23× CLR depletion (0.01% mtDNA)\nONT ≤50× breaks Chr1 in 3/3 runs"),
-        ("2. False Giant Nuclear NUMT",
-         "105.3 kb Chr3 contig (226× depth)\n0 bridging ONT reads · absent in CH1"),
-        ("3. 77.8% Cross-Mapped mt RNA",
-         "65.0% plastid + 12.8% NUMT/amb.\nfloods unmasked mtDNA (n = 20,911)"),
+         "Hainan 23× PacBio depletion (0.01% mtDNA)\nLong reads ≤50× break Chr1 in 3/3 runs"),
+        ("2. False Giant Nuclear Insertion",
+         "105.3 kb mis-scaffolded Chr3 contig (226×)\n0 bridging long reads · absent in Yunnan"),
+        ("3. 77.8% Cross-Mapped mtDNA RNA",
+         "65.0% plastid + 12.8% nuclear/ambiguous\nfloods unmasked mtDNA (20,911 reads)"),
     ]
     for idx, (ry, (title, sub)) in enumerate(zip(row_ys, left_rows)):
         box = FancyBboxPatch(
@@ -202,7 +202,7 @@ def build_story_graphical_abstract():
     ax_l2.text(5.0, 4.2, "105 kb", fontsize=6.2, fontweight="bold", color="white", ha="center", va="center")
     ax_l2.text(2.85, 5.7, "×", fontsize=11, fontweight="bold", color=VERM, ha="center", va="center")
     ax_l2.text(7.15, 5.7, "×", fontsize=11, fontweight="bold", color=VERM, ha="center", va="center")
-    ax_l2.text(5.0, 1.4, "0 ONT bridges", fontsize=6.3, fontweight="bold", color=VERM, ha="center")
+    ax_l2.text(5.0, 1.4, "0 bridges", fontsize=6.4, fontweight="bold", color=VERM, ha="center")
 
     # Left Mini-Visual 3: Real 77.8% contamination bar (from verified TSV!)
     ax_l3 = fig.add_axes([left_x + 0.012, row_ys[2] + 0.068, 0.084, 0.095], zorder=5)
@@ -211,7 +211,7 @@ def build_story_graphical_abstract():
     ax_l3.barh([0], [to_other], left=[to_cp], height=0.65, color="#F59E0B", edgecolor=SLATE, lw=0.6)
     ax_l3.barh([0], [mt_clean], left=[to_cp + to_other], height=0.65, color=BLUE, edgecolor=SLATE, lw=0.6)
     ax_l3.text(39, 0, "78%", ha="center", va="center", color="white", fontsize=7.0, fontweight="bold")
-    ax_l3.text(50, -0.78, "Noise vs. 22% mt", ha="center", va="top", color=VERM, fontsize=6.1, fontweight="bold")
+    ax_l3.text(50, -0.78, "Noise vs. 22% true", ha="center", va="top", color=VERM, fontsize=6.0, fontweight="bold")
     ax_l3.set_xlim(0, 100); ax_l3.set_ylim(-1.1, 0.6); ax_l3.axis("off")
 
     # =========================================================================
@@ -226,12 +226,12 @@ def build_story_graphical_abstract():
     # =========================================================================
     right_x, right_w = 0.652, 0.326
     right_rows = [
-        ("1. Conserved 2-Circle mtDNA + SSS",
-         "413.2 kb (36 PCGs, 22 tRNAs) + real\n90 kb REP_001 inversion (2% vs 99–100%)"),
-        ("2. Clean Validated IGT Atlas",
-         "307/316 ONT-verified (157 NUPT, 150 NUMT)\n18 co-transcribed chimeric loci (61% in genes)"),
+        ("1. Conserved 2-Circle mtDNA & Shift",
+         "413.2 kb (36 protein genes, 22 tRNAs)\n90 kb repeat inversion (2% vs 99–100%)"),
+        ("2. Verified Organelle-to-Nucleus DNA",
+         "307/316 verified (157 plastid, 150 mito)\n18 chimeric transcripts (61% in host genes)"),
         ("3. Verified In Vivo RNA Processing",
-         "48/50 (96%) C-to-U edits (+7 novel; 57/57 DNA)\n13 splice junctions (2 trans, 11 cis)"),
+         "48/50 (96%) C-to-U edits (+7 novel, DNA-verified)\n13 splice junctions (2 trans, 11 cis)"),
     ]
     for idx, (ry, (title, sub)) in enumerate(zip(row_ys, right_rows)):
         box = FancyBboxPatch(
@@ -266,25 +266,25 @@ def build_story_graphical_abstract():
     for i, p in enumerate(rec_pct):
         ax_r1.text(i, 105, f"{p:.0f}%", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=VERM)
     ax_r1.set_xticks(xc)
-    ax_r1.set_xticklabels(["CH1", "VN1", "CH2"], fontsize=6.0, fontweight="bold", color=SLATE)
+    ax_r1.set_xticklabels(["Yunnan", "Vietnam", "Hainan"], fontsize=5.3, fontweight="bold", color=SLATE)
     ax_r1.set_ylim(0, 128)
     ax_r1.set_yticks([])
     ax_r1.tick_params(axis="x", length=0, pad=2)
     for sp in ["top", "right", "left"]:
         ax_r1.spines[sp].set_visible(False)
 
-    # Right Mini-Visual 2: Bridged verified IGT schematic (307 verified = 97%!)
+    # Right Mini-Visual 2: Bridged verified organelle-to-nucleus DNA schematic (307 verified = 97%!)
     ax_r2 = fig.add_axes([right_x + 0.008, row_ys[1] + 0.025, 0.095, row_h - 0.050], zorder=5)
     ax_r2.set_xlim(0, 10); ax_r2.set_ylim(0, 8); ax_r2.set_aspect("equal"); ax_r2.axis("off")
     ax_r2.plot([0.4, 3.0], [4.0, 4.0], color="#475569", lw=4.2, solid_capstyle="butt")
     ax_r2.plot([7.0, 9.6], [4.0, 4.0], color="#475569", lw=4.2, solid_capstyle="butt")
     ax_r2.add_patch(mpatches.Rectangle((3.0, 3.2), 4.0, 1.6, facecolor=TEAL, edgecolor=SLATE, lw=0.8))
-    ax_r2.text(5.0, 4.0, "IGT", fontsize=6.3, fontweight="bold", color="white", ha="center", va="center")
-    # Bridging ONT read arcs across BOTH junctions!
+    ax_r2.text(5.0, 4.0, "Insert", fontsize=6.1, fontweight="bold", color="white", ha="center", va="center")
+    # Bridging long-read arcs across BOTH junctions!
     for y_rd in [5.5, 6.3]:
         ax_r2.plot([1.2, 4.4], [y_rd, y_rd], color=BLUE, lw=1.6, solid_capstyle="round")
         ax_r2.plot([5.6, 8.8], [y_rd, y_rd], color=BLUE, lw=1.6, solid_capstyle="round")
-    ax_r2.text(5.0, 1.3, "97% ONT-bridged", fontsize=6.2, fontweight="bold", color="#006B4E", ha="center")
+    ax_r2.text(5.0, 1.3, "97% bridged", fontsize=6.4, fontweight="bold", color="#006B4E", ha="center")
 
     # Right Mini-Visual 3: Clean C->U editing + trans-splicing badge
     ax_r3 = fig.add_axes([right_x + 0.008, row_ys[2] + 0.025, 0.095, row_h - 0.050], zorder=5)
