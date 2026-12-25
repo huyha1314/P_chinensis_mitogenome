@@ -144,7 +144,7 @@ def build_journal_graphical_abstract():
         ("≤50× mimics linear Chr1", VERM),
         ("2.2% vs. 99.1–100% REC", VERM),
         ("105.3 kb artifact caught", VERM),
-        ("77.8% unmasked RNA = artifacts", VERM),
+        ("65.0% plastid + 12.8% NUMT/amb.", VERM),
     ]
     for cx, hdr, (tk, tk_col) in zip(centers, headers, takeaways):
         bg.text(cx, 0.935, hdr, fontsize=10.5, fontweight="bold", color=SLATE, ha="center", va="center")
@@ -172,7 +172,7 @@ def build_journal_graphical_abstract():
     ax1.axvline(23, color=VERM, linestyle="--", lw=1.8, zorder=3)
 
     ax1.text(28, 97, "CH2 CLR\n23× mtDNA", fontsize=8.0, fontweight="bold", color=VERM, va="top", ha="left")
-    ax1.annotate("50×: 0/3\n(1-circ + 1-lin)", xy=(53, 1), xytext=(116, 11),
+    ax1.annotate("50×: 3/3\n(1-circ + 1-lin)", xy=(53, 1), xytext=(116, 11),
                  ha="center", va="center", fontsize=7.2, fontweight="bold", color=SLATE,
                  arrowprops=dict(arrowstyle="->", color=SLATE, lw=1.0))
 
@@ -200,7 +200,7 @@ def build_journal_graphical_abstract():
     ax2.bar(xc, rec_pct, bottom=ref_pct, width=0.56, color=VERM, edgecolor=SLATE, lw=0.7, label="REC (90 kb)")
     for i, pct in enumerate(rec_pct):
         ax2.text(i, 104, f"{pct:.1f}%", ha="center", va="bottom",
-                 fontsize=8.2, fontweight="bold", color=VERM if pct > 50 else SLATE)
+                 fontsize=8.2, fontweight="bold", color=VERM)
 
     ax2.set_xticks(xc)
     ax2.set_xticklabels(["CH1\n(wild)", "VN1\n(wild)", "CH2\n(ex-situ)"], fontsize=8.0, fontweight="bold")
