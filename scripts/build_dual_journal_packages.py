@@ -337,7 +337,7 @@ CREDIT_TEXT = (
     "Software and Formal Analysis: Gia-Huy Ha, Quang-Khai Nguyen, Phuc-Loi Luu; "
     "Investigation and Sequencing: Gia-Huy Ha, Hoang Nguyen Bui, Duc Thang Tran; "
     "Resources and Field Identification: Van Hung Hoang, Thi Thanh Huong Le; "
-    "Validation: Dai-Phu Ngo, Duc-Phuc Tran; "
+    "Validation: Dai-Phu Ngo, Duc-Phuc Tran, Thu Ngan Thi Ngo; "
     "Visualization: Gia-Huy Ha, Quang-Khai Nguyen; "
     "Writing – Original Draft: Gia-Huy Ha, Quang-Khai Nguyen, Phuc-Loi Luu; "
     "Writing – Review and Editing: All authors; "
@@ -503,7 +503,7 @@ def build_title_page(cfg):
     add_rich_paragraph(doc, f"**Running Title:** {cfg['running_title']}", font_size=11, space_after=10)
     add_rich_paragraph(
         doc,
-        "**Authors:** Thi Thai Ha Dang^1†^, Gia-Huy Ha^2†^, Dai-Phu Ngo^2^, Duc-Phuc Tran^3^, Quang-Khai Nguyen^2^, Hoang Nguyen Bui^4^, Duc Thang Tran^4^, Van Hung Hoang^5^, Thi Thanh Huong Le^5^, Phu Hung Nguyen^5\\*^, Phuc-Loi Luu^6\\*^",
+        "**Authors:** Thi Thai Ha Dang^1†^, Gia-Huy Ha^2†^, Dai-Phu Ngo^2^, Duc-Phuc Tran^3^, Quang-Khai Nguyen^2^, Thu Ngan Thi Ngo^4^, Hoang Nguyen Bui^5^, Duc Thang Tran^5^, Van Hung Hoang^6^, Thi Thanh Huong Le^6^, Phu Hung Nguyen^6\\*^, Phuc-Loi Luu^7\\*^",
         font_size=11, space_after=10
     )
 
@@ -512,9 +512,10 @@ def build_title_page(cfg):
         "^1^ International School, Thai Nguyen University, Thai Nguyen Province, Vietnam",
         "^2^ Precision Gene Joint Stock Company, Ho Chi Minh City, Vietnam",
         "^3^ Nong Lam University, Ho Chi Minh City, Vietnam",
-        "^4^ Vietnam Petroleum Institute Branch – Center for Research and Development of Petroleum Safety and Environment, Vietnam",
-        "^5^ Institute for Excellence in Education and Research, Thai Nguyen University, Thai Nguyen Province, Vietnam",
-        "^6^ Institute for Applied Research in Health Sciences and Aging (ARiHA), Thong Nhat Hospital, Ho Chi Minh City, Vietnam",
+        "^4^ Dong Thap University, Dong Thap Province, Vietnam",
+        "^5^ Vietnam Petroleum Institute Branch – Center for Research and Development of Petroleum Safety and Environment, Vietnam",
+        "^6^ Institute for Excellence in Education and Research, Thai Nguyen University, Thai Nguyen Province, Vietnam",
+        "^7^ Institute for Applied Research in Health Sciences and Aging (ARiHA), Thong Nhat Hospital, Ho Chi Minh City, Vietnam",
     ]
     for a in affs:
         add_rich_paragraph(doc, a, font_size=10.5, space_after=3)
@@ -542,6 +543,7 @@ def build_title_page(cfg):
         "Gia-Huy Ha: https://orcid.org/0009-0000-1621-4554",
         "Dai-Phu Ngo: https://orcid.org/0009-0000-1027-939X",
         "Quang-Khai Nguyen: https://orcid.org/0009-0003-4884-1722",
+        "Thu Ngan Thi Ngo: https://orcid.org/0009-0009-4859-9482",
         "Phu Hung Nguyen: https://orcid.org/0009-0004-3130-6405",
         "Phuc-Loi Luu: https://orcid.org/0000-0001-8045-718X",
     ]:
