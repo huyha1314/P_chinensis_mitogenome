@@ -434,12 +434,27 @@ def build_main_manuscript(cfg):
     # Clean Title ONLY (full authors/addresses live on separate Title_page_*.docx — zero duplicate drift!)
     src.add_rich_paragraph(doc, GENOMICS_TITLE, bold=True, font_size=14, space_after=10)
 
-    # Unnumbered Abstract (strictly <=240 words even splitting dashes/slashes!) & Keywords (6 terms, zero "and"/"of")
-    abs_text = src.JOURNAL_CONFIGS["FIG"]["abstract"]
+    # Unnumbered Abstract: Genomics Editorial Manager enforces strict 150-word limit; Gene allows 250 words
+    GENOMICS_ABSTRACT_150 = (
+        "Plant mitogenomes recombine rapidly, yet mining genomic and RNA-seq data often yields false linear chromosomes, "
+        "nuclear insertion artifacts, and cross-mapped reads. To separate biology from artifacts, we built a competitive "
+        "three-compartment framework using Nanopore and Illumina sequencing of wild Vietnamese *Parashorea chinensis* (VN1), "
+        "compared with Yunnan (CH1), *ex situ* Hainan (CH2), and 13 Dipterocarpoideae relatives. Hybrid assembly resolved VN1's "
+        "322.7 Mb nuclear genome, 152.0 kb plastome, and 413.2 kb bipartite circular mitogenome. CH2 read auditing (23×) and VN1 "
+        "downsampling proved CH2's linear chromosome was a ≤50× depth artifact. Single-molecule phasing revealed substoichiometric "
+        "shifting of a 90 kb inversion (99.1% VN1, 100% CH2; 2.2% CH1) and localized mitochondrial discordance (*p* < 10^-70^). "
+        "Nanopore gating verified 307 nuclear transfers and isolated a 105.3 kb error; competitive RNA-seq masking removed 77.8% "
+        "noise, validating 48/50 C-to-U edits, 13 splice junctions, and 18 chimeric loci. This workflow eliminates pervasive "
+        "organelle-mining artifacts."
+    )
+    abs_text = GENOMICS_ABSTRACT_150 if cfg["code"] == "Genomics" else src.JOURNAL_CONFIGS["FIG"]["abstract"]
     abs_plain = re.sub(r"\*|\^|\{sub:|\}", "", abs_text)
     abs_wc = len(abs_plain.split())
     abs_wc_strict = len(re.split(r"[\s—–/]+", abs_plain.strip()))
-    assert abs_wc <= 245 and abs_wc_strict <= 248, f"Abstract too close to 250 cap: {abs_wc} ({abs_wc_strict} split)"
+    if cfg["code"] == "Genomics":
+        assert abs_wc <= 148, f"Genomics Abstract exceeds 150-word portal cap: {abs_wc}"
+    else:
+        assert abs_wc <= 245 and abs_wc_strict <= 248, f"Abstract too close to 250 cap: {abs_wc} ({abs_wc_strict} split)"
     add_heading_els(doc, "Abstract", level=1)
     src.add_rich_paragraph(doc, abs_text, space_after=8)
     src.add_rich_paragraph(doc, "**Keywords:** " + "; ".join(ELSEVIER_KEYWORDS), space_after=12)
