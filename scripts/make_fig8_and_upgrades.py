@@ -171,8 +171,8 @@ def build_fig6_final():
     ax_d.set_yticklabels(["0", "3", "10", "20", "50", "100"])
     ax_d.set_xticks([1, 11, 31, 101, 301, 1001])
     ax_d.set_xticklabels(["0", "10", "30", "100", "300", "1000"])
-    ax_d.set_xlabel("Interior ONT Read Depth (×; log1p scale)")
-    ax_d.set_ylabel("Min Bridging ONT Reads (log1p scale)")
+    ax_d.set_xlabel("Interior ONT Read Depth (×; ln(x + 1) scale)")
+    ax_d.set_ylabel("Min Bridging ONT Reads (ln(x + 1) scale)")
     ax_d.set_title("2D ONT Verification Gate (n = 316 raw)")
     ax_d.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=5.4)
     ax_d.spines["top"].set_visible(False)
@@ -272,11 +272,12 @@ def build_fig7_final():
                 x_lbl, y_lbl = mid - 0.15, 4.18
             elif prev_c == "CIII":
                 lbl = f"CIII\n(n={n_grp})"
-                x_lbl, y_lbl = mid + 0.05, 3.45
+                x_lbl, y_lbl = mid + 0.14, 3.55
             else:
                 lbl = f"{prev_c} (n={n_grp})"
                 x_lbl, y_lbl = mid, 4.18
-            ax_b.text(x_lbl, y_lbl, lbl, ha="center", va="top", fontsize=6.4, fontweight="bold", color=col)
+            ax_b.text(x_lbl, y_lbl, lbl, ha="center", va="top", fontsize=6.4, fontweight="bold", color=col,
+                      bbox=dict(boxstyle="square,pad=0.06", fc="white", ec="none", alpha=0.92), zorder=6)
             if idx < len(dnds_sorted):
                 ax_b.axvline(idx - 0.5, color="#cccccc", linestyle=":", lw=0.85)
             grp_start = idx
@@ -331,7 +332,7 @@ def build_fig8_final():
     ax_a.bar([0], [mt_clean], width=w, color="#0072B2", edgecolor="#222222", lw=0.5,
              label="Clean mtDNA (22.2%)")
     ax_a.bar([0], [amb_unm], bottom=[mt_clean], width=w, color="#F0E442", edgecolor="#222222", lw=0.5,
-             label="Ambiguous/unm. (6.8%)")
+             label="Ambiguous/unmapped (6.8%)")
     ax_a.bar([0], [to_nuc], bottom=[mt_clean + amb_unm], width=w, color="#D55E00", edgecolor="#222222", lw=0.5,
              label="Nuclear NUMTs (6.0%)")
     ax_a.bar([0], [to_cp], bottom=[mt_clean + amb_unm + to_nuc], width=w, color="#009E73", edgecolor="#222222", lw=0.5,
@@ -445,7 +446,7 @@ def build_fig8_final():
     ax_d.set_yticklabels(lbls_d, fontsize=5.8)
     ax_d.invert_yaxis()
     ax_d.set_xlim(1, 55000)
-    ax_d.set_xlabel("Boundary-Spanning RNA Reads (log10)")
+    ax_d.set_xlabel("Boundary-Spanning RNA Reads (log scale)")
     ax_d.set_title("Top 12 of 18 Chimeric Nuclear–IGT Loci")
     leg_d = [
         mpatches.Patch(color="#D55E00", label="NUMTs (14/150; 9.3%)"),

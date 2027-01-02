@@ -123,22 +123,60 @@ def draw_vn1_short_clean(ax, svg_path):
         (315, 118, "70.4 kb", "center"),
         (1205, 695, "142.3 kb", "center"),
         (715, 535, "65.2 kb", "center"),
-        (145, 865, "46.7 kb", "center"),
-        (250, 620, "42.6 kb", "center"),
-        (295, 755, "17.2 kb", "center"),
+        (100, 815, "46.7 kb", "center"),
+        (385, 585, "42.6 kb", "center"),
+        (295, 765, "17.2 kb", "center"),
         (930, 85, "10.9 kb", "center"),
         (1245, 130, "5.7 kb", "center"),
     ]
     for lx, ly, txt, ha in major_labels:
-        ax.text(lx, ly, txt, ha=ha, va="center", fontsize=5.8, fontweight="bold", color="#111111",
-                bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.82), zorder=5)
+        ax.text(lx, ly, txt, ha=ha, va="center", fontsize=6.0, fontweight="bold", color="#111111",
+                bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.86), zorder=5)
 
-    ax.text(0.98, 0.04, "13 contigs (4 repeat junctions: 125–491 bp)", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=5.4, style="italic", color="#444444",
-            bbox=dict(boxstyle="round,pad=0.18", fc="#f8f9fa", ec="#cccccc", lw=0.5, alpha=0.92), zorder=6)
+    ax.text(0.50, 0.03, "13 contigs (4 repeat junctions: 125–491 bp)", transform=ax.transAxes,
+            ha="center", va="bottom", fontsize=5.6, style="italic", color="#444444",
+            bbox=dict(boxstyle="round,pad=0.16", fc="#f8f9fa", ec="#cccccc", lw=0.5, alpha=0.95), zorder=6)
 
-    ax.set_xlim(20, 1365)
-    ax.set_ylim(955, 25)  # SVG Y-down orientation
+    ax.set_xlim(15, 1365)
+    ax.set_ylim(1045, 20)  # Extra bottom whitespace so summary box never touches 46.7 kb
+    ax.set_aspect("equal", adjustable="box")
+
+
+def draw_bandage_svg_clean(ax, svg_path, labels, xlim=(-20, 1410), ylim=(900, 50)):
+    """Render exact Bandage SVG graph paths in pure vector (skipping tiny Bandage text paths)
+    and overlay clean, centered Matplotlib annotations."""
+    tree = ET.parse(svg_path)
+    root = tree.getroot()
+    ns = {"s": "http://www.w3.org/2000/svg"}
+
+    for g in root.findall(".//s:g", ns):
+        tr = g.attrib.get("transform", "")
+        m = re.match(r"matrix\(([^,]+),0,0,([^,]+),([^,]+),([^)]+)\)", tr)
+        if not m:
+            continue
+        sc, _, tx, ty = [float(v) for v in m.groups()]
+        if sc < 3.0:  # Skip outlined Bandage text-glyph transforms (~1.3x)
+            continue
+        fill = g.attrib.get("fill", "none")
+        stroke = g.attrib.get("stroke", "none")
+        for ch in g:
+            if not ch.tag.endswith("path"):
+                continue
+            d = ch.attrib.get("d", "")
+            if not d:
+                continue
+            p = parse_svg_path_to_mpl(d, scale=sc, tx=tx, ty=ty)
+            if fill not in ("", "none", "#ffffff"):
+                ax.add_patch(mpatches.PathPatch(p, facecolor=fill, edgecolor="#333333", lw=0.35, zorder=2))
+            elif stroke not in ("", "none"):
+                ax.add_patch(mpatches.PathPatch(p, facecolor="none", edgecolor=stroke, lw=0.75, zorder=3))
+
+    for lx, ly, txt, col, fsz in labels:
+        ax.text(lx, ly, txt, ha="center", va="center", fontsize=fsz, fontweight="bold", color=col,
+                linespacing=1.18, zorder=6)
+
+    ax.set_xlim(*xlim)
+    ax.set_ylim(*ylim)
     ax.set_aspect("equal", adjustable="box")
 
 
@@ -167,14 +205,22 @@ def build_fig2():
               bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="#cccccc", lw=0.5, alpha=0.94))
 
     panels = [
-        (gs[0, 1], "B", "VN1 ONT V14 (2 circles: 170× / 157×)", f"{RES}/step1_reconcile/VN1_pure_ONT.png"),
-        (gs[1, 0], "C", "CH1 Yunnan ONT (2 circles: 1,803× / 1,546×)", f"{fig2_dir}/CH1.png"),
-        (gs[1, 1], "D", "CH2 PacBio CLR (21–24×: 1 circle + 1 linear)", f"{fig2_dir}/CH2.png"),
+        (gs[0, 1], "B", "VN1 ONT V14 (2 circles: 170× / 157×)", f"{fig2_dir}/VN1.svg",
+         [(353.2, 481.3, "Chr1\n242,485 bp\n170.0×", "#111111", 6.4),
+          (1100.9, 481.3, "Chr2\n170,343 bp\n157.0×", "#111111", 5.5)],
+         (-10, 1385), (900, 60)),
+        (gs[1, 0], "C", "CH1 Yunnan ONT (2 circles: 1,803× / 1,546×)", f"{fig2_dir}/CH1.svg",
+         [(352.4, 481.1, "Chr1\n241,446 bp\n1,803×", "#111111", 6.4),
+          (1100.0, 481.1, "Chr2\n170,041 bp\n1,546×", "#111111", 5.5)],
+         (-10, 1385), (900, 60)),
+        (gs[1, 1], "D", "CH2 PacBio CLR (21–24×: 1 circle + 1 linear)", f"{fig2_dir}/CH2.svg",
+         [(760.0, 135.0, "Linear Chr1: 241,236 bp (24.0×)", "#B23A00", 6.4),
+          (645.3, 512.0, "Chr2\n170,324 bp\n21.0×", "#111111", 5.3)],
+         (-20, 1415), (820, 10)),
     ]
-    for slot, letter, title, img_path in panels:
+    for slot, letter, title, svg_path, annots, xl, yl in panels:
         ax = fig.add_subplot(slot)
-        im = Image.open(img_path)
-        ax.imshow(im)
+        draw_bandage_svg_clean(ax, svg_path, annots, xlim=xl, ylim=yl)
         ax.set_title(title, fontsize=7.6, pad=4, loc="center")
         ax.set_xticks([])
         ax.set_yticks([])
@@ -224,7 +270,7 @@ def build_fig2():
     ax_e2.set_ylim(150, 278)
     ax_e.set_xticks([15, 25, 50, 100, 150])
     ax_e.set_xticklabels(["15×", "25×", "50×", "100×", "150×"])
-    ax_e.set_title("VN1 In-Silico ONT Downsampling Benchmark (n = 15 assemblies)", pad=10)
+    ax_e.set_title("VN1 In Silico ONT Downsampling Benchmark (n = 15 assemblies)", pad=10)
     ax_e.spines["top"].set_visible(False)
     ax_e2.spines["top"].set_visible(False)
     ax_e.legend(handles=[l1, eb, sc_pts], loc="lower right", frameon=True,
@@ -271,7 +317,7 @@ def build_fig4():
     tracks = [
         ("CH1 (Yunnan, wild)\n97.8% REF in vivo | 0 inv.", f"{syn_dir}/VN1_vs_CH1.coords.tsv", 2.0),
         ("VN1 (PZ311196 REF path)\n99.1% REC in vivo (= CH2)", None, 1.0),
-        ("CH2 (Hainan, ex-situ)\n100% REC in vivo | 90 kb inv.", f"{syn_dir}/VN1_vs_CH2_oriented.coords.tsv", 0.0),
+        ("CH2 (Hainan, ex situ)\n100% REC in vivo | 90 kb inv.", f"{syn_dir}/VN1_vs_CH2_oriented.coords.tsv", 0.0),
     ]
     cols = ["S1", "E1", "S2", "E2", "LEN1", "LEN2", "IDY", "LENR", "LENQ", "COVR", "COVQ", "REF", "QRY"]
 
@@ -336,10 +382,10 @@ def build_fig4():
     comp_keys = [
         ("VN1_vs_CH1", "VN1 vs. CH1 (intraspecific)"),
         ("VN1_vs_CH2_oriented", "VN1 vs. CH2 oriented (intraspecific)"),
-        ("VN1_vs_S_roxburghii", "VN1 vs. S. roxburghii (Shoreae)"),
-        ("VN1_vs_H_odorata", "VN1 vs. H. odorata (Shoreae)"),
-        ("VN1_vs_D_alatus", "VN1 vs. D. alatus (Dipterocarpeae)"),
-        ("VN1_vs_V_rassak", "VN1 vs. V. rassak (Dipterocarpeae)"),
+        ("VN1_vs_S_roxburghii", r"VN1 vs. $\it{S.\ roxburghii}$ (Shoreae)"),
+        ("VN1_vs_H_odorata", r"VN1 vs. $\it{H.\ odorata}$ (Shoreae)"),
+        ("VN1_vs_D_alatus", r"VN1 vs. $\it{D.\ alatus}$ (Dipterocarpeae)"),
+        ("VN1_vs_V_rassak", r"VN1 vs. $\it{V.\ rassak}$ (Dipterocarpeae)"),
     ]
     rows_b = []
     for key, lbl in comp_keys:

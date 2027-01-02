@@ -92,10 +92,10 @@ def draw_tree_center(ax):
         ax.add_patch(Circle((cx, cy), r, facecolor=col, edgecolor="none", alpha=0.95, zorder=3))
     ax.plot([2.4, 7.6], [11.45, 11.45], color="#CBD5E1", lw=1.0, zorder=1)
 
-    ax.text(5.0, 10.65, r"$\it{Parashorea\ chinensis}$", fontsize=9.6, fontweight="bold",
+    ax.text(5.0, 10.68, r"$\it{Parashorea\ chinensis}$", fontsize=10.2, fontweight="bold",
             color=SLATE_DARK, ha="center", va="center")
-    ax.text(5.0, 9.80, "Vietnam · Yunnan · Hainan (+13 relatives)", fontsize=6.4,
-            color=SLATE_MUTED, ha="center", va="center")
+    ax.text(5.0, 9.75, "Vietnam · Yunnan · Hainan", fontsize=7.6, fontweight="bold",
+            color=SLATE_BODY, ha="center", va="center")
 
     # Authoritative Central 3-Compartment Gate Card
     gate = FancyBboxPatch(
@@ -181,13 +181,13 @@ def build_story_graphical_abstract():
     left_rows = [
         ("1. False 'Linear' Chromosome",
          "≤50× depth breaks Chr1 (3/3 runs)",
-         "Hainan PacBio depleted to 23× (0.01% mtDNA)"),
+         "Hainan PacBio: 23× depth"),
         ("2. False Giant Nuclear Insertion",
          "105.3 kb artifact (0 bridging reads)",
-         "Mis-scaffolded Chr3 contig (226×) · absent in Yunnan"),
+         "Chr3 error · absent in Yunnan"),
         ("3. Cross-Mapped mtDNA RNA Noise",
          "77.8% of raw RNA reads are artifacts",
-         "65.0% plastid + 12.8% nuclear/ambiguous (20,911)"),
+         "65% plastid + 13% other (20,911)"),
     ]
     for idx, (ry, (title, proof, detail)) in enumerate(zip(row_ys, left_rows)):
         # Calm slate card (does NOT shout louder than our discoveries!)
@@ -205,14 +205,14 @@ def build_story_graphical_abstract():
 
         tx = left_x + 0.106
         # Tier 1: Card Title (dark slate)
-        bg.text(tx, ry + row_h * 0.78, title, fontsize=8.5, fontweight="bold",
+        bg.text(tx, ry + row_h * 0.79, title, fontsize=8.9, fontweight="bold",
                 color=SLATE_DARK, ha="left", va="center", zorder=3)
         # Tier 2: Highlighted Quantitative Proof Pill (crimson on soft rose)
-        bg.text(tx + 0.004, ry + row_h * 0.48, proof, fontsize=7.6, fontweight="bold",
+        bg.text(tx + 0.004, ry + row_h * 0.48, proof, fontsize=8.0, fontweight="bold",
                 color=CRIMSON, ha="left", va="center", zorder=4,
                 bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.18", fc=CRIMSON_SOFT, ec="#FECACA", lw=0.7))
-        # Tier 3: Supporting Context (muted slate)
-        bg.text(tx, ry + row_h * 0.17, detail, fontsize=6.7, color=SLATE_MUTED,
+        # Tier 3: Compact, darker, thumbnail-legible context line
+        bg.text(tx, ry + row_h * 0.16, detail, fontsize=7.8, fontweight="medium", color=SLATE_BODY,
                 ha="left", va="center", zorder=3)
 
         # Calm neutral slate arrow feeding into the 3-Compartment Gate
@@ -273,15 +273,15 @@ def build_story_graphical_abstract():
     right_rows = [
         ("1. Conserved 2-Circle mtDNA & Shift",
          "90 kb repeat inversion: 2% vs 99–100%",
-         "413.2 kb 2-circle mtDNA (36 protein genes, 22 tRNAs)",
+         "413 kb · 36 PCGs · 22 tRNAs",
          VIOLET, VIOLET_SOFT, "#DDD6FE"),
         ("2. Verified Organelle-to-Nucleus DNA",
          "307/316 bridged · 18 chimeric RNAs",
-         "157 plastid + 150 mito inserts (61% inside host genes)",
+         "157 plastid + 150 mito inserts",
          EMERALD_DARK, EMERALD_SOFT, "#A7F3D0"),
         ("3. Verified In Vivo RNA Processing",
-         "48/50 (96%) C-to-U edits · 13 splices",
-         "+7 novel edits (100% DNA-verified) · 2 trans, 11 cis",
+         "48/50 (96%) edits · 13 splice junctions",
+         "+7 novel edits · 2 trans, 11 cis",
          EMERALD_DARK, EMERALD_SOFT, "#A7F3D0"),
     ]
     for idx, (ry, (title, hero, detail, hcol, hbg, hec)) in enumerate(zip(row_ys, right_rows)):
@@ -299,14 +299,14 @@ def build_story_graphical_abstract():
 
         tx = right_x + 0.114
         # Tier 1: Hero Title (deep emerald)
-        bg.text(tx, ry + row_h * 0.78, title, fontsize=8.6, fontweight="bold",
+        bg.text(tx, ry + row_h * 0.79, title, fontsize=8.9, fontweight="bold",
                 color=EMERALD_DARK, ha="left", va="center", zorder=3)
         # Tier 2: Highlighted Scientific Breakthrough Pill (POP visual anchor!)
-        bg.text(tx + 0.004, ry + row_h * 0.48, hero, fontsize=7.8, fontweight="bold",
+        bg.text(tx + 0.004, ry + row_h * 0.48, hero, fontsize=7.9, fontweight="bold",
                 color=hcol, ha="left", va="center", zorder=4,
-                bbox=dict(boxstyle="round,pad=0.23,rounding_size=0.18", fc=hbg, ec=hec, lw=0.85))
-        # Tier 3: Supporting Quantitative Detail (clean dark body slate)
-        bg.text(tx, ry + row_h * 0.17, detail, fontsize=6.7, color=SLATE_BODY,
+                bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.18", fc=hbg, ec=hec, lw=0.85))
+        # Tier 3: Compact, darker, thumbnail-legible detail line
+        bg.text(tx, ry + row_h * 0.16, detail, fontsize=7.8, fontweight="medium", color=SLATE_BODY,
                 ha="left", va="center", zorder=3)
 
         # Vivid Emerald outgoing arrows (visually dominate over muted Left arrows!)
@@ -322,26 +322,24 @@ def build_story_graphical_abstract():
         )
         bg.add_patch(arr_r)
 
-    # Right Mini-Visual 1: Real 3-accession 90 kb repeat inversion bars (BLUE=Ref vs VIOLET=Inverted!)
-    ax_r1 = fig.add_axes([right_x + 0.017, row_ys[0] + 0.044, 0.088, row_h - 0.072], zorder=5)
+    # Right Mini-Visual 1: Unmistakable % Inverted (REC) Isomer bar chart (2% vs 99% vs 100%)!
+    ax_r1 = fig.add_axes([right_x + 0.017, row_ys[0] + 0.044, 0.088, row_h - 0.070], zorder=5)
     ax_r1.set_facecolor("none")
     xc = np.arange(3)
-    ax_r1.bar(xc, ref_pct, width=0.58, color=BLUE_REF, edgecolor=SLATE_DARK, lw=0.5, label="Ref")
-    ax_r1.bar(xc, rec_pct, bottom=ref_pct, width=0.58, color=VIOLET, edgecolor=SLATE_DARK, lw=0.5, label="Inv.")
+    ax_r1.axhline(100, color="#CBD5E1", lw=0.7, ls="--", zorder=1)
+    ax_r1.bar(xc, rec_pct, width=0.58, color=VIOLET, edgecolor=SLATE_DARK, lw=0.6, zorder=3)
     for i, p in enumerate(rec_pct):
-        ax_r1.text(i, 104, f"{p:.0f}%", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=VIOLET)
+        ax_r1.text(i, p + 5, f"{p:.0f}%", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=VIOLET)
     ax_r1.set_xticks(xc)
-    ax_r1.set_xticklabels(["Yunnan", "Vietnam", "Hainan"], fontsize=5.2, fontweight="bold", color=SLATE_DARK)
-    ax_r1.set_ylim(0, 156)
+    ax_r1.set_xticklabels(["Yunnan", "Vietnam", "Hainan"], fontsize=5.8, fontweight="bold", color=SLATE_DARK)
+    ax_r1.set_ylim(0, 148)
     ax_r1.set_yticks([])
     ax_r1.tick_params(axis="x", length=0, pad=2)
-    # Compact top micro-legend: blue square Ref | violet square Inv.
-    ax_r1.add_patch(mpatches.Rectangle((-0.38, 137), 0.30, 12, facecolor=BLUE_REF, edgecolor=SLATE_DARK, lw=0.4))
-    ax_r1.text(-0.02, 143, "Ref", fontsize=5.1, fontweight="bold", color=BLUE_REF, va="center", ha="left")
-    ax_r1.add_patch(mpatches.Rectangle((1.05, 137), 0.30, 12, facecolor=VIOLET, edgecolor=SLATE_DARK, lw=0.4))
-    ax_r1.text(1.41, 143, "Inv.", fontsize=5.1, fontweight="bold", color=VIOLET, va="center", ha="left")
+    ax_r1.text(1.0, 144, "% Inverted (REC)", ha="center", va="top", fontsize=6.0, fontweight="bold", color=VIOLET)
     for sp in ["top", "right", "left"]:
         ax_r1.spines[sp].set_visible(False)
+    ax_r1.spines["bottom"].set_color(SLATE_DARK)
+    ax_r1.spines["bottom"].set_linewidth(0.8)
 
     # Right Mini-Visual 2: Bridged verified organelle-to-nucleus DNA schematic (emerald insert + blue reads)
     ax_r2 = fig.add_axes([right_x + 0.011, row_ys[1] + 0.024, 0.094, row_h - 0.048], zorder=5)
@@ -349,24 +347,23 @@ def build_story_graphical_abstract():
     ax_r2.plot([0.4, 3.0], [4.0, 4.0], color="#475569", lw=4.2, solid_capstyle="butt")
     ax_r2.plot([7.0, 9.6], [4.0, 4.0], color="#475569", lw=4.2, solid_capstyle="butt")
     ax_r2.add_patch(mpatches.Rectangle((3.0, 3.2), 4.0, 1.6, facecolor=EMERALD, edgecolor=SLATE_DARK, lw=0.7))
-    ax_r2.text(5.0, 4.0, "Insert", fontsize=6.1, fontweight="bold", color="white", ha="center", va="center")
+    ax_r2.text(5.0, 4.0, "Insert", fontsize=6.4, fontweight="bold", color="white", ha="center", va="center")
     for y_rd in [5.5, 6.35]:
         ax_r2.plot([1.2, 4.4], [y_rd, y_rd], color=BLUE_REF, lw=1.7, solid_capstyle="round")
         ax_r2.plot([5.6, 8.8], [y_rd, y_rd], color=BLUE_REF, lw=1.7, solid_capstyle="round")
-    ax_r2.text(5.0, 1.3, "97% bridged", fontsize=6.3, fontweight="bold", color=EMERALD_DARK, ha="center")
+    ax_r2.text(5.0, 1.3, "97% bridged", fontsize=6.8, fontweight="bold", color=EMERALD_DARK, ha="center")
 
-    # Right Mini-Visual 3: Clean C->U editing + emerald splice bridge (ZERO artifact crimson/orange!)
+    # Right Mini-Visual 3: Clean C->U editing + emerald splice bridge (centered, zero duplicate caption!)
     ax_r3 = fig.add_axes([right_x + 0.011, row_ys[2] + 0.024, 0.094, row_h - 0.048], zorder=5)
     ax_r3.set_xlim(0, 10); ax_r3.set_ylim(0, 8); ax_r3.set_aspect("equal"); ax_r3.axis("off")
-    ax_r3.text(2.4, 5.75, "C", fontsize=11, fontweight="bold", color=BLUE_REF, ha="center", va="center",
-               bbox=dict(boxstyle="circle,pad=0.22", fc="#FFFFFF", ec=BLUE_REF, lw=1.3))
-    ax_r3.annotate("", xy=(6.4, 5.75), xytext=(3.6, 5.75), arrowprops=dict(arrowstyle="-|>", color=EMERALD, lw=1.9))
-    ax_r3.text(7.6, 5.75, "U", fontsize=11, fontweight="bold", color="#FFFFFF", ha="center", va="center",
-               bbox=dict(boxstyle="circle,pad=0.22", fc=EMERALD, ec=EMERALD, lw=1.3))
-    ax_r3.add_patch(mpatches.Rectangle((1.2, 1.5), 2.5, 1.3, facecolor=BLUE_REF, edgecolor=SLATE_DARK, lw=0.7))
-    ax_r3.add_patch(mpatches.Rectangle((6.3, 1.5), 2.5, 1.3, facecolor=BLUE_REF, edgecolor=SLATE_DARK, lw=0.7))
-    ax_r3.plot([3.7, 5.0, 6.3], [2.15, 3.40, 2.15], color=EMERALD, lw=1.7, linestyle="--")
-    ax_r3.text(5.0, 0.35, "96% edits · 13 splices", fontsize=5.8, fontweight="bold", color=EMERALD_DARK, ha="center")
+    ax_r3.text(2.4, 5.55, "C", fontsize=11.5, fontweight="bold", color=BLUE_REF, ha="center", va="center",
+               bbox=dict(boxstyle="circle,pad=0.22", fc="#FFFFFF", ec=BLUE_REF, lw=1.4))
+    ax_r3.annotate("", xy=(6.4, 5.55), xytext=(3.6, 5.55), arrowprops=dict(arrowstyle="-|>", color=EMERALD, lw=2.0))
+    ax_r3.text(7.6, 5.55, "U", fontsize=11.5, fontweight="bold", color="#FFFFFF", ha="center", va="center",
+               bbox=dict(boxstyle="circle,pad=0.22", fc=EMERALD, ec=EMERALD, lw=1.4))
+    ax_r3.add_patch(mpatches.Rectangle((1.1, 1.3), 2.6, 1.4, facecolor=BLUE_REF, edgecolor=SLATE_DARK, lw=0.75))
+    ax_r3.add_patch(mpatches.Rectangle((6.3, 1.3), 2.6, 1.4, facecolor=BLUE_REF, edgecolor=SLATE_DARK, lw=0.75))
+    ax_r3.plot([3.7, 5.0, 6.3], [2.00, 3.45, 2.00], color=EMERALD, lw=1.9, linestyle="--")
 
     for ext, kw in [
         ("pdf", dict(bbox_inches="tight", pad_inches=0.14)),

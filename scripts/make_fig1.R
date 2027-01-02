@@ -12,15 +12,15 @@ sample_data <- data.frame(
   Sample = c(
     "VN1: Thai Nguyen, Vietnam\n(Newly sequenced, wild native, n = 1)",
     "CH1: Yunnan, China\n(Public CNGBdb, wild native, n = 1)",
-    "CH2: Hainan, China\n(Public NCBI, ex-situ 1978, n = 1)"
+    "CH2: Hainan, China\n(Public NCBI, ex situ 1978, n = 1)"
   ),
   Lon = c(106.010565, 101.255000, 108.783333),
   Lat = c(21.843256, 21.922000, 18.700000),
   LblLon = c(108.55, 100.65, 109.65),
   LblLat = c(23.25, 19.65, 17.45),
   Status = factor(
-    c("Wild native mainland (n = 2)", "Wild native mainland (n = 2)", "Ex-situ introduced 1978 (n = 1)"),
-    levels = c("Wild native mainland (n = 2)", "Ex-situ introduced 1978 (n = 1)")
+    c("Wild native mainland (n = 2)", "Wild native mainland (n = 2)", "Ex situ introduced 1978 (n = 1)"),
+    levels = c("Wild native mainland (n = 2)", "Ex situ introduced 1978 (n = 1)")
   )
 )
 
@@ -50,8 +50,8 @@ p <- ggplot() +
   geom_segment(data = scale_df, aes(x = xend, xend = xend, y = y - 0.12, yend = y + 0.12), color = "#222222", linewidth = 0.8) +
   annotate("text", x = 99.24, y = 17.34, label = "200 km", size = 2.5, fontface = "bold", color = "#222222") +
   coord_quickmap(xlim = c(97.5, 113.5), ylim = c(16.5, 24.5), expand = FALSE) +
-  scale_color_manual(values = c("Wild native mainland (n = 2)" = "#0072B2", "Ex-situ introduced 1978 (n = 1)" = "#D55E00")) +
-  scale_shape_manual(values = c("Wild native mainland (n = 2)" = 16, "Ex-situ introduced 1978 (n = 1)" = 17)) +
+  scale_color_manual(values = c("Wild native mainland (n = 2)" = "#0072B2", "Ex situ introduced 1978 (n = 1)" = "#D55E00")) +
+  scale_shape_manual(values = c("Wild native mainland (n = 2)" = 16, "Ex situ introduced 1978 (n = 1)" = 17)) +
   labs(x = "Longitude (°E)", y = "Latitude (°N)") +
   theme_bw(base_size = 9) +
   theme(

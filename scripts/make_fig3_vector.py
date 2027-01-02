@@ -37,18 +37,18 @@ plt.rcParams.update({
     "ps.fonttype": 42,
 })
 
-# Exact canonical palette (matches standard plant organelle conventions cleanly)
+# Exact canonical palette (high-contrast, colorblind-separated Complex II vs. Complex V)
 FUNC_COLORS = {
     "Complex I (NADH dehydrogenase)": "#f2cd3d",
-    "Complex II (succinate dehydrogenase)": "#4fa846",
+    "Complex II (succinate dehydrogenase)": "#1b7837",
     "Complex III (ubiquinol cytochrome c reductase)": "#c6d92c",
     "Complex IV (cytochrome c oxidase)": "#f085a8",
-    "ATP synthase (Complex V)": "#8bc34a",
+    "ATP synthase (Complex V)": "#a6d854",
     "Cytochrome c biogenesis": "#8e24aa",
     "Ribosomal proteins (SSU)": "#c7b8b3",
     "Ribosomal proteins (LSU)": "#8d6e63",
-    "Maturases (matR)": "#fb8c00",
-    "Other genes (mttB)": "#ce93d8",
+    r"Maturases ($\it{matR}$)": "#fb8c00",
+    r"Other genes ($\it{mttB}$)": "#ce93d8",
     "Transfer RNAs (tRNAs)": "#3949ab",
     "Ribosomal RNAs (rRNAs)": "#e53935",
 }
@@ -79,8 +79,8 @@ def classify_gene(name, ftype, is_pseudo, is_mtpt):
     if nl.startswith("rpl"):
         return "Ribosomal proteins (LSU)"
     if nl == "matr":
-        return "Maturases (matR)"
-    return "Other genes (mttB)"
+        return r"Maturases ($\it{matR}$)"
+    return r"Other genes ($\it{mttB}$)"
 
 
 def parse_tbl(path):
@@ -152,7 +152,7 @@ def parse_tbl(path):
             cat = classify_gene(name, ft, is_pseudo, is_mtpt)
             if is_pseudo:
                 lbl = f"ψ{name}"
-            elif name in ("ndhB", "rrn16S"):
+            elif is_mtpt:
                 lbl = f"{name} (MTPT)"
             else:
                 lbl = name
@@ -321,7 +321,7 @@ def draw_chromosome_map(ax, seq, feats, title_lines, mtpt_blocks, rep001_pair=No
         if e_bp - s_bp > 3000:
             # Annotate the major 9.56 kb MTPT_block_003 cleanly below the Chr2 center title
             tm = bp_to_theta(0.5 * (s_bp + e_bp), total_bp)
-            ax.annotate("MTPT_block_003 (9.56 kb)\nndhB + rrn16S",
+            ax.annotate("MTPT_block_003 (9.56 kb)\n" + r"$\bf{\it{ndhB}}$ + $\bf{\it{rrn16S}}$",
                         xy=(0.855 * math.cos(tm), 0.855 * math.sin(tm)),
                         xytext=(0.0, -0.39),
                         ha="center", va="center", fontsize=5.3, fontweight="bold", color="#006b4e",

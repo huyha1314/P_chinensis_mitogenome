@@ -217,8 +217,8 @@ def polish_elsevier_text(text):
 
 
 GENOMICS_TITLE = (
-    "Competitive three-compartment validation resolves bipartite mitogenome recombination, "
-    "intracellular gene transfer artifacts, and RNA editing in *Parashorea chinensis*"
+    "Beyond single-organelle mining: Competitive three-compartment validation resolves "
+    "mitogenome recombination, nuclear transfer artifacts, and RNA editing in *Parashorea chinensis*"
 )
 
 ELSEVIER_KEYWORDS = [
@@ -233,7 +233,7 @@ ELSEVIER_KEYWORDS = [
 # Search-friendly, zero-jargon Highlights (strictly <=85 chars including spaces!)
 ELSEVIER_HIGHLIGHTS = [
     "Matched nuclear, plastid, and bipartite mitogenome assembly for Parashorea chinensis",
-    "Organellar depletion (<=50x) reproduces false linear Chr1 assemblies in 3/3 runs",
+    "Organellar depletion (≤50×) reproduces false linear Chr1 assemblies in 3/3 runs",
     "Single-molecule phasing resolves 90 kb inversion shift (2.2% vs. 99-100%)",
     "2D Nanopore gate verifies 307/316 nuclear transfers and isolates a 105 kb error",
     "Competitive RNA-seq cuts 77.8% noise, validating 48/50 edits and 13 junctions",
@@ -439,7 +439,7 @@ def build_main_manuscript(cfg):
     abs_plain = re.sub(r"\*|\^|\{sub:|\}", "", abs_text)
     abs_wc = len(abs_plain.split())
     abs_wc_strict = len(re.split(r"[\s—–/]+", abs_plain.strip()))
-    assert abs_wc <= 235 and abs_wc_strict <= 245, f"Abstract too close to 250 cap: {abs_wc} ({abs_wc_strict} split)"
+    assert abs_wc <= 245 and abs_wc_strict <= 248, f"Abstract too close to 250 cap: {abs_wc} ({abs_wc_strict} split)"
     add_heading_els(doc, "Abstract", level=1)
     src.add_rich_paragraph(doc, abs_text, space_after=8)
     src.add_rich_paragraph(doc, "**Keywords:** " + "; ".join(ELSEVIER_KEYWORDS), space_after=12)

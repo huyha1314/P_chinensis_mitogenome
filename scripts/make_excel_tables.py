@@ -63,9 +63,9 @@ def build_table1():
     wb.remove(wb.active)
 
     t1_df = pd.DataFrame([
-        ["Geographic origin", "Thai Nguyen, Vietnam (Than Sa - Phuong Hoang NR)", "Yunnan, China", "Hainan, China (ex-situ planting, introduced ~1978)"],
+        ["Geographic origin", "Thai Nguyen, Vietnam (Than Sa - Phuong Hoang NR)", "Yunnan, China", "Hainan, China (ex situ planting, introduced ~1978)"],
         ["Coordinates", "21.8433°N, 106.0106°E", "21.9220°N, 101.2550°E", "18.7000°N, 108.7833°E"],
-        ["Provenance status", "Wild native (newly sequenced)", "Wild native (public)", "Ex-situ introduced (public; Wang et al. 2024)"],
+        ["Provenance status", "Wild native (newly sequenced)", "Wild native (public)", "Ex situ introduced (public; Wang et al. 2024)"],
         ["Short-read platform & raw yield", "Illumina NextSeq 550 PE150 (7.2 Gb)", "Illumina PE150 (32.0 Gb)", "Illumina PE150 (79.65 Gb; SRR27435950)"],
         ["Long-read platform & raw yield", "Oxford Nanopore MinION V14 (9.71 Gb raw; N50 = 8.26 kb; error-space median Q17.7, mean Q18.1)", "Oxford Nanopore (57.9 Gb; N50 = 12.89 kb)", "PacBio CLR (124.89 Gb; SRR27435961+SRR27435972; N50=23.95 kb)"],
         ["Mapped nuclear depth", "18.81x (Illumina) / 26.63x (ONT, competitive)", "Public reference", "~350x combined PacBio CLR (96x in SRR27435972 alone)"],
@@ -75,7 +75,7 @@ def build_table1():
         ["Public accession (SRA / CNGBdb)", "PRJNA1448797 (SRA: SRR37932704 [ONT V14], SRR37932705 [Illumina]; WGS: JBXGQC000000000; cp: PZ311195; mt: PZ311196-PZ311197)", "CNGBdb: CNP0002104 (incl. pooled-tissue poly(A)+ RNA-seq CNR0420056; 21.62M pairs)", "NCBI: PRJNA1056647 (SRR27435950, SRR27435961, SRR27435972)"],
         ["Nuclear genome QC (VN1 companion resource)", "322.7 Mb (1,665 scaffolds; 305.0 Mb on Chr1-Chr7); Scaf N50 = 45.9 Mb; Contig N50 = 1.0 Mb; GC = 32.43%; Repeats = 41.42%; BUSCO embryophyta_odb12 = 97.5% Complete (S:79.7%, D:17.9%, F:0.9%, M:1.6%); 28,517 baseline / 28,492 artifact-cleaned PCGs", "Public reference (346.2 Mb; Tian et al. 2022)", "Public reference (Wang et al. 2024)"],
         ["Plastome QC (VN1 companion resource)", "151,970 bp circular (PZ311195); 84 CDS (77 unique), 8 rRNAs, 41 tRNAs, 1 pseudogene (rpl16)", "Public reference", "Public reference"],
-    ], columns=["Characteristic", "VN1 (Vietnam)", "CH1 (Yunnan)", "CH2 (Hainan, ex-situ)"])
+    ], columns=["Characteristic", "VN1 (Vietnam)", "CH1 (Yunnan)", "CH2 (Hainan, ex situ)"])
 
     write_styled_sheet(
         wb, "Table_1",
@@ -111,7 +111,7 @@ def build_table2():
         ["Native mitochondrial tRNAs", "22", "22", "22"],
         ["Plastid-derived MTPT genes (excluded from native count)", "3 (ndhB and rrn16S in MTPT_block_003 on Chr2, plus trnW-CCA in MTPT_block_002 on Chr1)", "3 (ndhB, rrn16S, and homologous 74 bp trnW-CCA)", "3 (ndhB, rrn16S, and homologous 74 bp trnW-CCA)"],
         ["Truncated pseudogene relics (separate from intact PCGs)", "4 truncated relics (Chr2 sdh3 [92 bp, 36 bp], Chr1 sdh4 [57 bp], Chr2 rps12 [261 bp])", "4 truncated relics", "4 truncated relics"],
-    ], columns=["Genomic Feature", "VN1 (Vietnam)", "CH1 (Yunnan)", "CH2 (Hainan, ex-situ)"])
+    ], columns=["Genomic Feature", "VN1 (Vietnam)", "CH1 (Yunnan)", "CH2 (Hainan, ex situ)"])
 
     write_styled_sheet(
         wb, "Table_2",
